@@ -26,4 +26,4 @@ jobs:
     - name: Uruchomienie polecenia make
       shell: msys2 {0} # Lub 'bash', jeśli nie używasz kroku powyżej
       run: | 
-       make all
+       make -f Makefile.ucrt
