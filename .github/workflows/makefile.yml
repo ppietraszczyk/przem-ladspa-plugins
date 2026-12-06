@@ -1,0 +1,29 @@
+name: Makefile CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: makefile.yml
+
+    steps:
+    - name: Pobranie kodu z repozytorium
+      uses: actions/checkout@v4
+    
+    - name: Configuring 
+      uses: msys2/setup-msys2@v2
+      with:
+          msystem: UCRT64
+          update: true
+          install: >-
+           make
+           ucrt-w64-x86_64-gcc
+    - name: Uruchomienie polecenia make
+      shell: msys2 {0} # Lub 'bash', jeśli nie używasz kroku powyżej
+      run: | 
+       make all
