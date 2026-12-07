@@ -38,11 +38,18 @@ jobs:
           przem-tone/przem-tone.dll
 
       # Krok 2: Oficjalne wydanie (pojawi się w zakładce Releases na głównej stronie repo)
-    - name: Utworzenie GitHub Release
-      if: startsWith(github.ref, 'refs/tags/')
-      uses: softprops/action-gh-release@v2
-      with:
-        files: |
-          przem-low-shelf/przem-low-shelf.dll
-          przem-tone/przem-tone.dll
+    #- name: Utworzenie GitHub Release
+    #  if: startsWith(github.ref, 'refs/tags/')
+    #  uses: softprops/action-gh-release@v2
+    #  with:
+    #    files: |
+     #     przem-low-shelf/przem-low-shelf.dll
+     #     przem-tone/przem-tone.dll
 
+    - name: Dodanie binarek do GitHub Release
+      if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        TAG_NAME="${GITHUB_REF_NAME}"
+        gh release upload "$TAG_NAME" przem-low-shelf/*.dll przem-tone/*.dll --clobber
