@@ -32,8 +32,17 @@ jobs:
     - name: Zapisanie binarek jako artefakt
       uses: actions/upload-artifact@v4
       with:
-        name: binarki-windows
+        name: przem-ladspa-plugins-bin
         path: |
+          przem-low-shelf/przem-low-shelf.dll
+          przem-tone/przem-tone.dll
+
+      # Krok 2: Oficjalne wydanie (pojawi się w zakładce Releases na głównej stronie repo)
+    - name: Utworzenie GitHub Release
+      if: startsWith(github.ref, 'refs/tags/')
+      uses: softprops/action-gh-release@v2
+      with:
+        files: |
           przem-low-shelf/przem-low-shelf.dll
           przem-tone/przem-tone.dll
 
