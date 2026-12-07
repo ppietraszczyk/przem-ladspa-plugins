@@ -1,0 +1,53 @@
+name: Makefile CI
+
+on:
+  push:
+    branches: [ "main" ]
+    tags:
+      - "v*"
+  release:
+    types: [created, published, prereleased] # Łapie każdą formę publikacji wydania
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Pobranie kodu z repozytorium
+      uses: actions/checkout@v4
+
+    - name: Konfiguracja MSYS2
+      uses: msys2/setup-msys2@v2
+      with:
+        msystem: UCRT64
+        update: true
+        install: >-
+          make
+          mingw-w64-ucrt-x86_64-gcc
+
+    - name: Uruchomienie polecenia make
+      shell: msys2 {0}
+      run: |
+        make -f Makefile.ucrt
+        find . -name "*.dll"
+
+    - name: Zapisanie binarek jako artefakt
+      uses: actions/upload-artifact@v4
+      with:
+        name: przem-ladspa-plugins
+        path: "**/*.dll"
+
+    - name: Dodanie binarek do GitHub Release
+      if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
+      shell: bash # Wymusza powłokę Bash, która poprawnie rozwija znak * w nazwach plików
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        TAG_NAME="${{ github.event.release.tag_name || github.ref_name }}"
+        echo "Wgrywam pliki do wydania: $TAG_NAME"
+        gh release upload "$TAG_NAME" przem-low-shelf/*.dll przem-tone/*.dll --clobber
