@@ -58,42 +58,41 @@ static void run(LADSPA_Handle handle, unsigned long SampleCount)
     LADSPA_Data *outputl = plugin->outputl;
     LADSPA_Data *outputr = plugin->outputr;
 
-    // Pobranie wartości z portów
     double direction = *(plugin->direction);
     double octave = *(plugin->octave);
-
-    if (octave < 0.01) return;
-
-    int k = (int)(octave * 10);
-
     double fs = plugin->sample_rate;
-    if (fs <= 0.0) return; // Zabezpieczenie przed błędnym sample_rate
 
-    int z, w;
-    unsigned int s;
+    if (fs <= 0.0 || SampleCount == 0) return;
 
-    // obniża o oktawe dla 0.2
-    if (direction == 0) {
-        system("echo '-NISKIE-' >> /tmp/PRZEMTONE.txt");
-        for (z = 0, s = 0; s <  SampleCount - k; s += k, z += 1) {
-            w = 0;
-            do {
-                *(outputl+s+w) = *(inputl+z);
-                *(outputr+s+w) = *(inputr+z);
-            }
-            while (++w < k);
-        }
+    int k = (int)(octave * 10.0 + 0.5); // zaokrąglenie, aby uniknąć błędów float (np. 0.2 * 10 = 1.999999 -> 1)
+
+    // Bypass: jeśli k <= 1, przepuść sygnał bez zmian, żeby nie zostawić śmieci w output
+    if (k <= 1) {
+        memcpy(outputl, inputl, SampleCount * sizeof(LADSPA_Data));
+        memcpy(outputr, inputr, SampleCount * sizeof(LADSPA_Data));
+        return;
     }
-    else {
-        system("echo '-WYSOKIE-' >> /tmp/PRZEMTONE.txt");
-        unsigned int g = 0;
-        for (z = 0, s = k; z <  SampleCount - k; s++, z += 1) {
-            w = 0;
-            do {
-                *(outputl+s) = *(inputl+g);
-                *(outputr+s) = *(inputr+g);
-                g += w;
-            } while (++w < k);
+
+    unsigned long s, z;
+
+    if (direction == 0) {
+        // Obniżanie oktawy (rozciąganie w czasie - powtarzanie próbek)
+        for (z = 0, s = 0; s < SampleCount; z++) {
+            for (int w = 0; w < k && s < SampleCount; w++, s++) {
+                outputl[s] = inputl[z];
+                outputr[s] = inputr[z];
+            }
+        }
+    } else {
+        // Podnoszenie oktawy (przyspieszanie w czasie - decymacja co k-tą próbkę)
+        for (s = 0, z = 0; z < SampleCount; s++, z += k) {
+            outputl[s] = inputl[z];
+            outputr[s] = inputr[z];
+        }
+        // Wypełnienie reszty bufora wyjściowego zerami (ciszą), aby nie było śmieci pod koniec
+        for (; s < SampleCount; s++) {
+            outputl[s] = 0.0f;
+            outputr[s] = 0.0f;
         }
     }
 }

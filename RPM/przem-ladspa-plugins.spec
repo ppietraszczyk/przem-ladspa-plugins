@@ -15,10 +15,10 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%define unmangled_version 0.261126-0
+%define unmangled_version 0.261207-3
 Name:           przem-ladspa-plugins
-Version:	    0.261126
-Release:        0
+Version:	    0.261207
+Release:        3
 Summary:    	Completely simple LADSPA filters
 License:        GPL3
 URL:            http://prymula.ct8.pl
@@ -53,7 +53,11 @@ make DESTDIR="%{buildroot}" install
 %defattr(0755,root,root)
 /usr/lib64/ladspa
 /usr/lib64/ladspa/przem-low-shelf.so
+/usr/lib64/ladspa/przem-tone.so
 
 %changelog
+* Mon Dec 07 19:52:00 UTC 2026 - Przemysław Pietraszczyk <przem@prymula.ct8.pl>
+* Create package 0.261207-3 for openSUSE:
+
 * Wed Nov 24 19:49:00 UTC 2026 - Przemysław Pietraszczyk <przem@prymula.ct8.pl>
 * Create package 0.261124-0 for openSUSE:

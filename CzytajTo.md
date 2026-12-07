@@ -6,5 +6,5 @@ Filtry LADSPA, w zamyśle, pisane do współpracy z Audacity oraz LMMS. Na pocz�
 
 ### przem-tone
 
-- Wtyczka obniżająca bądź podwyższająca oktawy w melodii. Z nieznanych przyczyn, filtr źle pracuje z podniesionymi oktawami.
+- Wtyczka obniżająca bądź podwyższająca oktawy w melodii.
 

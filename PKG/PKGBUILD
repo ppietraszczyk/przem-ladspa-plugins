@@ -1,8 +1,8 @@
 # Maintainer: Przemyslaw R. Pietraszczyk <przem@prymula.ct8.pl>
 
 pkgname=przem-ladspa-plugins
-pkgver=0.261126
-pkgrel=0
+pkgver=0.261207
+pkgrel=3
 pkgdesc="Completely simple LADSPA filters"
 arch=('x86_64')
 url="prymula.ct8.pl"
@@ -11,7 +11,7 @@ provides=('rzem-ladspa-plugins')
 #depends=('')
 makedepends=('make' 'gcc' 'pkg-config')
 source=("${pkgname}-${pkgver}-${pkgrel}.tar.gz::file://${pkgname}-${pkgver}-${pkgrel}.tar.gz")
-sha256sums=('e1a61c9f2e48781b8935bebd0e0f5496bdbca22b271de9296887e1ceda3b793a') #generate with 'makepkg -g' || sha256sum
+sha256sums=('c71e6654a13a9a675c602fed90679fa254ba62c0e7eb900a81475abf9f2a97f5') #generate with 'makepkg -g' || sha256sum
 build() {
 	cd "$srcdir/${pkgname}-${pkgver}-${pkgrel}"
 	make

@@ -1,0 +1,1 @@
+* dodać bufor kołowy z płynnym zapętlaniem (crossfade) dla podnoszenia oktawy
