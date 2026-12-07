@@ -32,7 +32,7 @@ jobs:
     - name: Zapisanie binarek jako artefakt
       uses: actions/upload-artifact@v4
       with:
-        name: przem-ladspa-plugins-bin
+        name: binarki-windows
         path: |
           przem-low-shelf/przem-low-shelf.dll
           przem-tone/przem-tone.dll
