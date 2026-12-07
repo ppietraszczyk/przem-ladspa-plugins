@@ -3,6 +3,10 @@ name: Makefile CI
 on:
   push:
     branches: [ "main" ]
+    tags:
+      - "v*"
+  release:
+    types: [published, prereleased]
   pull_request:
     branches: [ "main" ]
 
