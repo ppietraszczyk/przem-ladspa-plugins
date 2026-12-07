@@ -34,6 +34,6 @@ jobs:
       with:
         name: binarki-windows
         path: |
-          "przem-low-shelf/przem-low-shelf.dll" 
-          "przem-tone/przem-tone.dll" # Zmień na dokładną ścieżkę, np. build/*.exe, jeśli pliki trafiają do podfolderu
+          przem-low-shelf/przem-low-shelf.dll
+          przem-tone/przem-tone.dll
 
