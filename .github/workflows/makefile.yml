@@ -40,7 +40,7 @@ jobs:
     - name: Zapisanie binarek jako artefakt
       uses: actions/upload-artifact@v4
       with:
-        name: prze-ladspa-plugins
+        name: przem-ladspa-plugins
         path: "**/*.dll"
 
     - name: Dodanie binarek do GitHub Release
