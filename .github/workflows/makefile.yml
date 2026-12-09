@@ -50,7 +50,7 @@ jobs:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         TAG_NAME="${{ github.event.release.tag_name || github.ref_name }}"
-        ARCHIVE_NAME="przem-ladspa-plugins-${TAG_NAME}-win64.7z"
+        ARCHIVE_NAME="przem-ladspa-plugins-${TAG_NAME}-win64.zip"
 
         7z a "$ARCHIVE_NAME" przem-low-shelf/*.dll przem-tone/*.dll przem-change-tones/*.dll
         gh release upload "$TAG_NAME" "$ARCHIVE_NAME" --clobber
