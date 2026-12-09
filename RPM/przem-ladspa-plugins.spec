@@ -15,22 +15,25 @@
 # Please submit bugfixes or comments via https://bugs.opensuse.org/
 #
 
-%define unmangled_version 0.261207-3
+%define unmangled_version 0.261209-0
 Name:           przem-ladspa-plugins
-Version:	    0.261207
-Release:        3
+Version:	    0.261209
+Release:        0
 Summary:    	Completely simple LADSPA filters
 License:        GPL3
 URL:            http://prymula.ct8.pl
 Source0:	%{name}-%{unmangled_version}.tar.gz
 %if 0%{?suse_version} > 1600
-BuildRequires:	pkgconfig, gcc-c++
+BuildRequires:	pkgconfig, gcc-c++, soundtouch-devel
+Requires: soundtouch
 %endif
 %if 0%{?sle_version} >= 150400 && 0%{?is_opensuse}
-BuildRequires:	pkgconfig, gcc-c++
+BuildRequires:	pkgconfig, gcc-c++, soundtouch-devel
+Requires:	soundtouch
 %endif
 %if 0%{?fedora} >= 37
-BuildRequires:	pkgconfig, g++
+BuildRequires:	pkgconfig, g++, soundtouch-devel
+Requires:	soundtouch
 %endif
 BuildArch:	x86_64
 
@@ -39,6 +42,7 @@ BuildArch:	x86_64
 %description
 Completely simple LADSPA filters
  * The first plugin is a filter that implements the Low-Shelf (Biquad) filter.
+ * Another plug-in that modifies semitones across a range of four octaves. It uses the ‘soudtouch’ library.
 
 %prep
 %setup -n %{name}-%{unmangled_version}
@@ -54,8 +58,13 @@ make DESTDIR="%{buildroot}" install
 /usr/lib64/ladspa
 /usr/lib64/ladspa/przem-low-shelf.so
 /usr/lib64/ladspa/przem-tone.so
+/usr/lib64/ladspa/przem-change-tones.so
 
 %changelog
+* Wed Dec 09 19:21:00 UTC 2026 - Przemysław Pietraszczyk <przem@prymula.ct8.pl>
+* Create package 0.261209-0 for openSUSE:
+
+
 * Mon Dec 07 19:52:00 UTC 2026 - Przemysław Pietraszczyk <przem@prymula.ct8.pl>
 * Create package 0.261207-3 for openSUSE:
 

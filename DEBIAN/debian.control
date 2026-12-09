@@ -2,13 +2,13 @@ Source: przem-ladspa-plugins
 Section: sound
 Priority: extra
 Maintainer: Przemysław Pietraszczyk <przem@prymula.ct8.pl>
-Build-Depends: debhelper-compat (= 12), fakeroot, g++, make
+Build-Depends: debhelper-compat (= 12), libsoundtouch-dev, fakeroot, g++, gcc, make, pkg-config
 Standards-Version: 0
 Homepage: https://prymula.ct8.pl
 
 Package: przem-ladspa-plugins
 Architecture: amd64
-Depends: ${misc:Depends}
+Depends: ${misc:Depends}, libsoundtouch
 Description: Completely simple LADSPA filters
  * The first plugin is a filter that implements the Low-Shelf (Biquad) filter.
-
+ * Another plug-in that modifies semitones across a range of four octaves. It uses the ‘soudtouch’ library.

@@ -8,3 +8,6 @@ Filtry LADSPA, w zamyśle, pisane do współpracy z Audacity oraz LMMS. Na pocz�
 
 - Wtyczka obniżająca bądź podwyższająca oktawy w melodii.
 
+### przem-change-tones
+
+* Wtyczka zmieniająca półtony na rozpiętości czterech oktaw. Korzysta z biblioteki 'soundtouch'.
