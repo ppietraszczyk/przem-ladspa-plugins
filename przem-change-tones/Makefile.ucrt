@@ -14,7 +14,7 @@ przem-change-tones.o: przem-change-tones.h
 	$(CC) $(CFLAGS) $< -o $@
 
 %.dll: %.o
-	$(CC) -o $@ $< $(LDFLAGS) `pkg-config --cflags --libs soundtouch`
+	$(CC) -o $@ $< $(LDFLAGS) `pkg-config --cflags --libs --static soundtouch`
 
 clean:
 	-rm -f *.dll *.o *~
