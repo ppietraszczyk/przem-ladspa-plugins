@@ -51,7 +51,16 @@ jobs:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         TAG_NAME="${{ github.event.release.tag_name || github.ref_name }}"
-        ARCHIVE_NAME="przem-ladspa-plugins-${TAG_NAME}-win64.zip"
+        ARCHIVE_NAME="przem-ladspa-plugins-${TAG_NAME}-win64.7z"
 
-        zip -r "$ARCHIVE_NAME" przem-low-shelf/*.dll przem-tone/*.dll przem-change-tones/*.dll
-        gh release upload "$TAG_NAME" "$ARCHIVE_NAME" --clobber
+        # Pakowanie plików za pomocą 7z (wbudowanego w runner Windows)
+        7z a "$ARCHIVE_NAME" przem-low-shelf/*.dll przem-tone/*.dll przem-change-tones/*.dll
+
+        # Sprawdzenie czy Release istnieje: jeśli nie -> utwórz z plikiem, jeśli tak -> wgraj/nadpisz plik
+        if ! gh release view "$TAG_NAME" > /dev/null 2>&1; then
+          gh release create "$TAG_NAME" "$ARCHIVE_NAME" \
+            --title "Wydanie $TAG_NAME" \
+            --generate-notes
+        else
+          gh release upload "$TAG_NAME" "$ARCHIVE_NAME" --clobber
+        fi
