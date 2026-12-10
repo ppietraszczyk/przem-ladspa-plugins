@@ -3,7 +3,7 @@ INSTALL_PLUGINS_DIR	=	/usr/lib64/ladspa/
 
 CC	= g++
 CFLAGS	= -I. -O3 -Wall -fomit-frame-pointer -fstrength-reduce -funroll-loops -ffast-math -c -fPIC -DPIC
-LDFLAGS	= -shared -Wl,-Bsymbolic -lm -static-libgcc -static-libstdc++ -static -lwinpthread -Wl,-Bdynamic
+LDFLAGS	= -shared -Wl,-Bsymbolic -lm -static-libgcc -static-libstdc++ -static -lwinpthread -Wl,-Bdynamic  `pkg-config --cflags --libs --static soundtouch`
 MODULES = $(wildcard *.C)
 
 all: $(MODULES:%.C=%.dll)
@@ -14,7 +14,7 @@ przem-change-tones.o: przem-change-tones.h
 	$(CC) $(CFLAGS) $< -o $@
 
 %.dll: %.o
-	$(CC) -o $@ $< $(LDFLAGS) `pkg-config --cflags --libs --static soundtouch`
+	$(CC) -o $@ $< $(LDFLAGS)
 
 clean:
 	-rm -f *.dll *.o *~
