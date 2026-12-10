@@ -1,6 +1,7 @@
 # Ścieżka do katalogu z podprojektem (gdzie znajduje się drugi Makefile)
 SUBDIR1 := ./przem-low-shelf
 SUBDIR2 := przem-tone
+SUBDIR3 := przem-change-tones
 
 # Katalog docelowy instalacji (domyślnie /usr/local/bin, można nadpisać np. make install PREFIX=/opt/app)
 PREFIX ?= /usr/lib64/ladspa
@@ -9,6 +10,7 @@ BINDIR := /usr/lib64/ladspa
 # Nazwa skompilowanego pliku binarnego
 TARGET1 := przem-low-shelf
 TARGET2 := przem-tone
+TARGET3 := przem-change-tones
 
 # Deklaracja celów pozornych (niebędących plikami)
 .PHONY: all build install clean
@@ -20,6 +22,7 @@ all: build
 build:
 	$(MAKE) -f Makefile.ucrt -C $(SUBDIR1)
 	$(MAKE) -f Makefile.ucrt -C $(SUBDIR2)
+	$(MAKE) -f Makefile.ucrt -C $(SUBDIR3)
 
 # Instalacja skompilowanego pliku w systemie
 install: build
@@ -27,8 +30,10 @@ install: build
 	install -d $(DESTDIR)$(BINDIR)
 	install -m 0755 $(SUBDIR1)/*.so $(DESTDIR)$(BINDIR)
 	install -m 0755 $(SUBDIR2)/*.so $(DESTDIR)$(BINDIR)
+	install -m 0755 $(SUBDIR3)/*.so $(DESTDIR)$(BINDIR)
 
 # Przekazanie czyszczenia do podkatalogu
 clean:
 	$(MAKE) -f Makefile.ucrt -C $(SUBDIR1) clean
 	$(MAKE) -f Makefile.ucrt -C $(SUBDIR2) clean
+	$(MAKE) -f Makefile.ucrt -C $(SUBDIR3) clean
