@@ -30,7 +30,8 @@ jobs:
           make
           mingw-w64-ucrt-x86_64-gcc
           mingw-w64-ucrt-x86_64-soundtouch
-
+          mingw-w64-ucrt-x86_64-python-pkgconfig
+          
     - name: Uruchomienie polecenia make
       shell: msys2 {0}
       run: |
