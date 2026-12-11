@@ -42,7 +42,7 @@ BuildArch:	x86_64
 %description
 Completely simple LADSPA filters
  * The first plugin is a filter that implements the Low-Shelf (Biquad) filter.
- * Another plug-in that modifies semitones across a range of four octaves. It uses the ‘soudtouch’ library.
+ * Another plug-in that modifies semitones across a range of four octaves. It uses the ‘soundtouch’ library.
 
 %prep
 %setup -n %{name}-%{unmangled_version}
