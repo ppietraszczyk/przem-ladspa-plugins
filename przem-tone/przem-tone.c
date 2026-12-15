@@ -176,6 +176,9 @@ __attribute__((constructor)) sin_init() {
     stereo_descriptor->cleanup = cleanup;
 };
 
+#ifdef _WIN32
+__declspec(dllexport)
+#endif
 const LADSPA_Descriptor *ladspa_descriptor(unsigned long index)
 {
     switch (index) {
