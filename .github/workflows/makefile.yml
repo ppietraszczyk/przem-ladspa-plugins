@@ -4,9 +4,9 @@ on:
   push:
     branches: [ "main" ]
     tags:
-      - "v*"
+      - "*" # Łapie każdy nowy tag (zarówno v1.0, jak i 0.261215-1)
   release:
-    types: [created, published, prereleased] # Łapie każdą formę publikacji wydania
+    types: [published, prereleased] # Usunięto 'created', by nie dublować zadań przy publikacji
   pull_request:
     branches: [ "main" ]
 
@@ -44,14 +44,20 @@ jobs:
         name: przem-ladspa-plugins
         path: "**/*.dll"
 
-    - name: Dodanie binarek do GitHub Release
+    - name: Utworzenie Release i dodanie binarek
       if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
       shell: bash
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         TAG_NAME="${{ github.event.release.tag_name || github.ref_name }}"
-        ARCHIVE_NAME="przem-ladspa-plugins-${TAG_NAME}-win64.zip"
+        ARCHIVE_NAME="przem-ladspa-plugins-${TAG_NAME}-win64.7z"
 
         7z a "$ARCHIVE_NAME" przem-low-shelf/*.dll przem-tone/*.dll przem-change-tones/*.dll
+
+        # Sprawdź czy wydanie istnieje; jeśli nie -> utwórz jako Latest
+        if ! gh release view "$TAG_NAME" >/dev/null 2>&1; then
+          gh release create "$TAG_NAME" --title "$TAG_NAME" --generate-notes --latest
+        fi
+
         gh release upload "$TAG_NAME" "$ARCHIVE_NAME" --clobber
